@@ -4,9 +4,9 @@
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 
-// Real photograph from Unsplash (free to use), saved inside
-// the site at public/photos so it always loads.
-const sidePhoto = '/photos/stethoscope.jpg'
+// Real photograph from Unsplash (free to use).
+const sidePhoto =
+  'https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=1200&q=80&auto=format&fit=crop'
 
 export default function LoginPage({ onLogin, onRegister, demoMode }) {
   const [mode, setMode] = useState('login') // 'login' or 'register'

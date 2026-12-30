@@ -8,10 +8,11 @@ import SectionHead from '../components/SectionHead.jsx'
 
 const specialities = ['All', 'Cardiology', 'Dermatology', 'Pediatrics', 'Orthopedics', 'General Medicine']
 
-// Real photographs from Unsplash (free to use), saved inside
-// the site at public/photos so they always load.
-const heroPhoto = '/photos/consultation.jpg'
-const handsPhoto = '/photos/hands.jpg'
+// Real photographs from Unsplash (free to use).
+const heroPhoto =
+  'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1400&q=80&auto=format&fit=crop'
+const handsPhoto =
+  'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&q=80&auto=format&fit=crop'
 
 export default function HomePage({ doctors, demoMode, onBook }) {
   const [searchWord, setSearchWord] = useState('')
