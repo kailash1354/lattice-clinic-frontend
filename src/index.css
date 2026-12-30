@@ -1,36 +1,113 @@
-/* This file holds the colours and fonts for the whole website.
-   Think of it as the paint box: every page picks colours from here. */
+/* This file is the paint box for the whole website.
+   Every colour, font and small design trick lives here,
+   so all pages look like they belong to one family. */
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf6ef;      /* warm off-white page background */
-  --color-cream: #f3ead9;      /* soft cream for cards and bands */
-  --color-teal-deep: #0e4f45;  /* deep teal, our main colour */
-  --color-teal-soft: #e3efe9;  /* pale teal for gentle highlights */
-  --color-amber-warm: #c98a2d; /* warm amber accent */
-  --color-ink: #22302b;        /* almost-black green for text */
-  --color-ink-soft: #5c6b64;   /* softer grey-green for small text */
+  --color-paper: #f7f2e9;       /* warm ivory, like good paper */
+  --color-paper-deep: #efe6d6;  /* a shade darker, for quiet bands */
+  --color-forest: #14342b;      /* deep forest green, our main ink */
+  --color-forest-soft: #e6ece4; /* pale green wash */
+  --color-clay: #b4632a;        /* muted clay, used very sparingly */
+  --color-ink: #1d2a24;         /* near-black green for text */
+  --color-ink-soft: #64736a;    /* soft grey-green for small text */
+  --color-line: #d9d0bd;        /* hairline borders, like ruled paper */
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* A faint dotted pattern, like graph paper in a doctor's notebook. */
-.dot-pattern {
-  background-image: radial-gradient(#0e4f4522 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
+/* A whisper of paper grain over the whole page.
+   It is only tiny specks of shadow, so text stays easy to read. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.2 0 0 0 0 0.16 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Cards lift a tiny bit when the mouse touches them. */
-.lift {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+/* Big serif headlines: tight letters, soft optical sizing. */
+.display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
 }
-.lift:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px -18px rgba(14, 79, 69, 0.35);
+
+/* Small capital labels above sections, like magazine kickers. */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Links get an underline that sweeps in from the left. */
+.sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+  padding-bottom: 2px;
+}
+.sweep:hover {
+  background-size: 100% 1px;
+}
+
+/* Photos get a warm treatment so they sit kindly on ivory paper. */
+.warm-photo {
+  filter: sepia(0.14) saturate(0.92) contrast(1.02);
+}
+
+/* Sections fade and rise gently when the page opens.
+   Each one waits a little longer than the one before it. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.15s; }
+.rise-3 { animation-delay: 0.25s; }
+.rise-4 { animation-delay: 0.35s; }
+
+/* Form fields: just a line underneath, like writing on paper.
+   The line turns forest green when you are typing. */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  padding: 0.65rem 0;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+.field:focus {
+  border-bottom-color: var(--color-forest);
+}
+.field::placeholder {
+  color: #9aa79d;
+}
+
+/* Respect people who prefer still screens. */
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  html { scroll-behavior: auto; }
 }

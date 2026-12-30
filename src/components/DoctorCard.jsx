@@ -1,39 +1,62 @@
-// One card for one doctor: photo circle, name, speciality,
-// experience, fee, next free slot, and a Book button.
-import { CalendarClock, IndianRupee } from 'lucide-react'
+// One row for one doctor, like a name in a printed directory:
+// portrait, name in serif, speciality, next free slot, fee,
+// and a quiet "Book" link. Rows are split by hairlines,
+// not boxes, so the list reads like a magazine page.
+import { ArrowUpRight } from 'lucide-react'
 
-export default function DoctorCard({ doctor, onBook }) {
+export default function DoctorCard({ doctor, number, onBook }) {
   return (
-    <article className="lift rounded-3xl border border-teal-deep/10 bg-white p-6 shadow-sm">
-      <div className="flex items-start gap-4">
-        {/* Circle with the doctor's initials — no fake photos needed. */}
-        <div
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-serif text-lg font-semibold text-white"
-          style={{ background: doctor.color || '#0e4f45' }}
-        >
+    <article className="group grid grid-cols-[64px_1fr_auto] items-center gap-4 border-b border-line py-5 sm:grid-cols-[56px_88px_1fr_auto_auto] sm:gap-6 sm:py-6">
+      {/* The row number, like a contents page. Hidden on phones. */}
+      <span className="display hidden text-sm italic text-ink-soft sm:block">
+        {String(number).padStart(2, '0')}
+      </span>
+
+      {/* Portrait. If there is no photo, show big serif initials. */}
+      {doctor.photo ? (
+        <img
+          src={doctor.photo}
+          alt={'Portrait of ' + doctor.name}
+          loading="lazy"
+          className="warm-photo h-16 w-16 object-cover grayscale-[25%] transition duration-500 group-hover:grayscale-0 sm:h-[88px] sm:w-[88px]"
+        />
+      ) : (
+        <div className="display flex h-16 w-16 items-center justify-center bg-forest-soft text-xl italic text-forest sm:h-[88px] sm:w-[88px]">
           {doctor.initials || doctor.name.replace('Dr. ', '').slice(0, 2).toUpperCase()}
         </div>
-        <div className="min-w-0">
-          <h3 className="font-serif text-lg font-semibold leading-snug">{doctor.name}</h3>
-          <p className="text-sm font-medium text-teal-deep">{doctor.specialization}</p>
-          <p className="mt-0.5 text-xs text-ink-soft">{doctor.experience} experience</p>
-        </div>
+      )}
+
+      {/* Name and speciality. */}
+      <div className="min-w-0">
+        <h3 className="display text-xl font-medium leading-tight text-forest sm:text-2xl">
+          {doctor.name}
+        </h3>
+        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-clay">
+          {doctor.specialization}
+        </p>
+        <p className="mt-1.5 text-sm text-ink-soft">
+          {doctor.experience} of practice
+          <span className="mx-2 text-line">|</span>
+          Next slot {doctor.nextSlot || 'open'}
+        </p>
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-dashed border-teal-deep/15 pt-4 text-sm">
-        <span className="flex items-center gap-1 text-ink-soft">
-          <CalendarClock size={15} /> {doctor.nextSlot || 'Slots open'}
-        </span>
-        <span className="flex items-center font-semibold">
-          <IndianRupee size={14} /> {doctor.fee || '—'}
-        </span>
+      {/* Fee, set like a price in a ledger. Hidden on small phones
+          so the row never feels crowded. */}
+      <div className="hidden text-right md:block">
+        <p className="display text-xl text-forest">₹{doctor.fee || '—'}</p>
+        <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
+          per visit
+        </p>
       </div>
 
+      {/* Book link with a sweeping underline. */}
       <button
         onClick={() => onBook(doctor)}
-        className="mt-4 w-full rounded-full bg-teal-deep py-2.5 text-sm font-semibold text-white transition hover:bg-teal-deep/90"
+        className="sweep flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-forest"
       >
-        Book appointment
+        Book
+        <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </button>
     </article>
   )

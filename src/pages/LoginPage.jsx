@@ -1,8 +1,12 @@
-// Login and Register in one simple card.
-// A toggle at the top asks: are you a Patient or a Doctor?
-// Doctors also type their specialization.
+// Login and Register on one page, split like an open book:
+// a photograph on the left, the form on the right.
+// A simple text toggle asks: are you a Patient or a Doctor?
 import { useState } from 'react'
-import { Stethoscope, UserRound } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+
+// Real photograph from Unsplash (free to use), saved inside
+// the site at public/photos so it always loads.
+const sidePhoto = '/photos/stethoscope.jpg'
 
 export default function LoginPage({ onLogin, onRegister, demoMode }) {
   const [mode, setMode] = useState('login') // 'login' or 'register'
@@ -28,61 +32,115 @@ export default function LoginPage({ onLogin, onRegister, demoMode }) {
     }
   }
 
-  const inputClass =
-    'w-full rounded-2xl border border-teal-deep/20 bg-white px-4 py-3 text-sm outline-none focus:border-teal-deep'
+  // One labelled underline field, used for every question.
+  function field(label, input) {
+    return (
+      <label className="block">
+        <span className="eyebrow text-ink-soft">{label}</span>
+        {input}
+      </label>
+    )
+  }
 
   return (
-    <main className="dot-pattern mx-auto flex max-w-6xl justify-center px-4 py-14 sm:px-6">
-      <form onSubmit={submit} className="w-full max-w-md rounded-[2rem] border border-teal-deep/10 bg-white p-8 shadow-sm">
-        <h1 className="font-serif text-3xl font-semibold">{mode === 'login' ? 'Welcome back' : 'Join Lattice Clinic'}</h1>
-        <p className="mt-1 text-sm text-ink-soft">
-          {demoMode ? 'Demo Mode: any email and password will work.' : 'Use the email you registered with.'}
-        </p>
+    <main className="mx-auto max-w-7xl px-5 py-12 sm:px-10 sm:py-16">
+      <div className="grid gap-12 lg:grid-cols-2">
+        {/* Left page: photograph with a quiet caption. */}
+        <figure className="rise hidden lg:block">
+          <img
+            src={sidePhoto}
+            alt="A doctor holding a stethoscope"
+            className="warm-photo aspect-[4/5] w-full object-cover"
+          />
+          <figcaption className="mt-3 flex items-baseline justify-between border-t border-line pt-2 text-xs text-ink-soft">
+            <span>The tools are simple. The attention is not.</span>
+            <span className="display italic">fig. 03</span>
+          </figcaption>
+        </figure>
 
-        {/* Patient / Doctor toggle */}
-        <div className="mt-6 grid grid-cols-2 gap-2 rounded-full bg-teal-soft p-1.5">
-          {[
-            { value: 'PATIENT', label: 'Patient', icon: UserRound },
-            { value: 'DOCTOR', label: 'Doctor', icon: Stethoscope },
-          ].map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() => setRole(option.value)}
-              className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold transition ${
-                role === option.value ? 'bg-teal-deep text-white shadow' : 'text-teal-deep'
-              }`}
-            >
-              <option.icon size={16} /> {option.label}
-            </button>
-          ))}
-        </div>
+        {/* Right page: the form itself. */}
+        <form onSubmit={submit} className="rise rise-1 mx-auto w-full max-w-md lg:mx-0 lg:pt-4">
+          <p className="eyebrow flex items-center gap-4 text-clay">
+            {mode === 'login' ? 'Welcome back' : 'New patient, new doctor'}
+            <span className="h-px w-12 bg-clay/60" />
+          </p>
+          <h1 className="display mt-5 text-5xl font-medium leading-[1.02] text-forest">
+            {mode === 'login' ? (
+              <>Good to see <span className="font-normal italic text-clay">you again.</span></>
+            ) : (
+              <>Join Lattice <span className="font-normal italic text-clay">Clinic.</span></>
+            )}
+          </h1>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+            {demoMode
+              ? 'Demo Mode is on — any email and password will work.'
+              : 'Use the email you registered with.'}
+          </p>
 
-        <div className="mt-6 space-y-3">
-          {mode === 'register' && (
-            <input className={inputClass} placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} required />
+          {/* Patient / Doctor: two words, the chosen one underlined. */}
+          <div className="mt-10 flex items-baseline gap-3">
+            <span className="eyebrow text-ink-soft">I am a</span>
+            {[
+              { value: 'PATIENT', label: 'Patient' },
+              { value: 'DOCTOR', label: 'Doctor' },
+            ].map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => setRole(option.value)}
+                className={`display text-2xl transition ${
+                  role === option.value
+                    ? 'font-medium italic text-forest underline decoration-clay decoration-2 underline-offset-8'
+                    : 'text-ink-soft/60 hover:text-forest'
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-10 space-y-7">
+            {mode === 'register' &&
+              field('Full name', (
+                <input className="field" placeholder="e.g. Kailash Aghav" value={name}
+                  onChange={(e) => setName(e.target.value)} required />
+              ))}
+            {field('Email address', (
+              <input className="field" type="email" placeholder="you@example.com" value={email}
+                onChange={(e) => setEmail(e.target.value)} required />
+            ))}
+            {field('Password', (
+              <input className="field" type="password" placeholder="Your password" value={password}
+                onChange={(e) => setPassword(e.target.value)} required />
+            ))}
+            {mode === 'register' && role === 'DOCTOR' &&
+              field('Specialization', (
+                <input className="field" placeholder="e.g. Cardiology" value={specialization}
+                  onChange={(e) => setSpecialization(e.target.value)} required />
+              ))}
+          </div>
+
+          {error && (
+            <p className="mt-6 border-l-2 border-red-900/60 pl-4 text-sm text-red-900">{error}</p>
           )}
-          <input className={inputClass} type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <input className={inputClass} type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          {mode === 'register' && role === 'DOCTOR' && (
-            <input className={inputClass} placeholder="Specialization (e.g. Cardiology)" value={specialization} onChange={(e) => setSpecialization(e.target.value)} required />
-          )}
-        </div>
 
-        {error && <p className="mt-4 rounded-2xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>}
+          <button
+            disabled={busy}
+            className="group mt-10 flex w-full items-center justify-between bg-forest px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-paper transition hover:bg-clay disabled:opacity-60"
+          >
+            {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+          </button>
 
-        <button disabled={busy} className="mt-6 w-full rounded-full bg-teal-deep py-3 text-sm font-semibold text-white hover:bg-teal-deep/90 disabled:opacity-60">
-          {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setMode(mode === 'login' ? 'register' : 'login')}
-          className="mt-4 w-full text-center text-sm font-medium text-teal-deep underline-offset-4 hover:underline"
-        >
-          {mode === 'login' ? 'New here? Create an account' : 'Already have an account? Log in'}
-        </button>
-      </form>
+          <button
+            type="button"
+            onClick={() => setMode(mode === 'login' ? 'register' : 'login')}
+            className="sweep mt-6 text-sm font-medium text-forest"
+          >
+            {mode === 'login' ? 'New here? Create an account' : 'Already have an account? Log in'}
+          </button>
+        </form>
+      </div>
     </main>
   )
 }

@@ -212,8 +212,23 @@ export default function App() {
         />
       )}
 
-      <footer className="border-t border-teal-deep/10 py-8 text-center text-xs text-ink-soft">
-        Lattice Clinic · Built by Kailash Aghav · Backend: Node.js, Express, MySQL
+      {/* The colophon: a quiet closing line, like the last page
+          of a printed journal. */}
+      <footer className="bg-forest text-paper">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-10">
+          <div>
+            <p className="display text-3xl font-medium">
+              Lattice <span className="font-normal italic text-clay">Clinic</span>
+            </p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-paper/70">
+              Care, thoughtfully arranged. Built by Kailash Aghav —
+              Node.js, Express and MySQL behind the page.
+            </p>
+          </div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-paper/60">
+            Pune · Patients &amp; doctors, one journal
+          </p>
+        </div>
       </footer>
       <Toast message={toast} />
     </div>
