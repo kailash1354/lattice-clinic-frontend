@@ -1,0 +1,36 @@
+/* This file holds the colours and fonts for the whole website.
+   Think of it as the paint box: every page picks colours from here. */
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf6ef;      /* warm off-white page background */
+  --color-cream: #f3ead9;      /* soft cream for cards and bands */
+  --color-teal-deep: #0e4f45;  /* deep teal, our main colour */
+  --color-teal-soft: #e3efe9;  /* pale teal for gentle highlights */
+  --color-amber-warm: #c98a2d; /* warm amber accent */
+  --color-ink: #22302b;        /* almost-black green for text */
+  --color-ink-soft: #5c6b64;   /* softer grey-green for small text */
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* A faint dotted pattern, like graph paper in a doctor's notebook. */
+.dot-pattern {
+  background-image: radial-gradient(#0e4f4522 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Cards lift a tiny bit when the mouse touches them. */
+.lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -18px rgba(14, 79, 69, 0.35);
+}
